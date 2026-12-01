@@ -6,4 +6,5 @@ export default defineConfig({
   site: 'https://enough.example',
   integrations: [mdx()],
   trailingSlash: 'ignore',
+  build: { assets: 'assets' },
 });
