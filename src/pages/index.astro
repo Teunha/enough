@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import Sten from '../components/Sten.astro';
 import SaMycket from '../components/SaMycket.astro';
@@ -21,15 +22,15 @@ import Kalla from '../components/Kalla.astro';
   </section>
 
   <nav class="wrap ingangar" aria-label="Tre ingångar">
-    <a class="ingang i1" href="/var-star-vi/">
+    <a class="ingang i1" href={u('/var-star-vi/')}>
       <span class="fraga">Var står vi?</span>
       <span class="svar">Hur det går med klimatmålen i Sverige, EU och världen.</span>
     </a>
-    <a class="ingang i2" href="/vem-gor-vad/">
+    <a class="ingang i2" href={u('/vem-gor-vad/')}>
       <span class="fraga">Vem gör vad?</span>
       <span class="svar">Vad regeringen, partierna och bankerna faktiskt gör.</span>
     </a>
-    <a class="ingang i3" href="/vad-kan-jag-gora/">
+    <a class="ingang i3" href={u('/vad-kan-jag-gora/')}>
       <span class="fraga">Vad kan jag göra?</span>
       <span class="svar">Vad din konsumtion betyder, och vad du kan tänka på innan du köper.</span>
     </a>
@@ -46,13 +47,13 @@ import Kalla from '../components/Kalla.astro';
       <SaMycket berakning="Transporternas gap till 2030-målet: 10,6 miljoner ton (Naturvårdsverket). Folkmängd 2025: 10,6 miljoner (SCB).">
         Transporterna behöver minska sina utsläpp med ungefär <strong>ett ton för varje person i Sverige</strong> till 2030.
       </SaMycket>
-      <p><a class="knapp" href="/var-star-vi/sveriges-klimatmal/">Läs om Sveriges klimatmål</a></p>
+      <p><a class="knapp" href={u('/var-star-vi/sveriges-klimatmal/')}>Läs om Sveriges klimatmål</a></p>
     </div>
   </section>
 
   <section class="wrap varfor">
     <p class="citat">Ett hushåll förändras inte av ett stort beslut, utan av miljoner små. Ingen kan rädda det ensam. Men tillsammans kan vi.</p>
-    <p><a href="/om/varfor-vi-finns/">Varför Enough finns</a> · <a href="/om/metod/">Så arbetar vi med fakta</a></p>
+    <p><a href={u('/om/varfor-vi-finns/')}>Varför Enough finns</a> · <a href={u('/om/metod/')}>Så arbetar vi med fakta</a></p>
   </section>
 </Base>
 

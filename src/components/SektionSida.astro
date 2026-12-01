@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 // Översiktssida för en sektion: visar sektionens sidor, klara och kommande.
 import Base from '../layouts/Base.astro';
 import { sektioner } from '../data/nav';
@@ -17,13 +18,13 @@ const s = sektioner.find((x) => x.href === href)!;
       <ul class="kort">
         {s.sidor.map((p) => (
           <li class={p.klar ? 'klar' : 'kommande'}>
-            {p.klar ? <a href={p.href}>{p.namn}</a> : <span class="namn">{p.namn}</span>}
+            {p.klar ? <a href={u(p.href)}>{p.namn}</a> : <span class="namn">{p.namn}</span>}
             <span class="status">{p.klar ? 'Läs sidan' : 'Kommer snart'}</span>
           </li>
         ))}
       </ul>
     ) : (
-      <p class="kommer">Den här delen av Enough är under arbete. Läs gärna <a href="/var-star-vi/sveriges-klimatmal/">Sveriges klimatmål</a> så länge.</p>
+      <p class="kommer">Den här delen av Enough är under arbete. Läs gärna <a href={u('/var-star-vi/sveriges-klimatmal/')}>Sveriges klimatmål</a> så länge.</p>
     )}
   </div>
 </Base>

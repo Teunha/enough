@@ -1,4 +1,5 @@
 ---
+import { u } from '../../lib/url';
 import Base from '../../layouts/Base.astro';
 import { kallor, nivaNamn, type Niva } from '../../data/kallor';
 
@@ -7,9 +8,9 @@ const datum = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('sv-SE
 ---
 <Base title="Källor" description="Alla källor som Enough använder, sorterade efter nivå." kontrollerad="30 november 2026">
   <header class="wrap topp">
-    <p><a href="/om/varfor-vi-finns/">Om Enough</a></p>
+    <p><a href={u('/om/varfor-vi-finns/')}>Om Enough</a></p>
     <h1>Källor</h1>
-    <p class="ingress">Alla källor som sajten använder, sorterade efter nivå. Hur nivåerna fungerar står under <a href="/om/metod/">Metod</a>.</p>
+    <p class="ingress">Alla källor som sajten använder, sorterade efter nivå. Hur nivåerna fungerar står under <a href={u('/om/metod/')}>Metod</a>.</p>
   </header>
   <div class="wrap">
     {nivaer.map((n) => {

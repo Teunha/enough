@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 // Layout för innehållssidor (används av .mdx-filerna).
 import Base from './Base.astro';
 
@@ -8,7 +9,7 @@ const { title, ingress, sektion, sektionHref, kontrollerad, description } = fron
 <Base title={title} description={description ?? ingress} kontrollerad={kontrollerad}>
   <header class="sidtopp">
     <div class="wrap">
-      {sektion && <p class="spar"><a href={sektionHref}>{sektion}</a></p>}
+      {sektion && <p class="spar"><a href={u(sektionHref)}>{sektion}</a></p>}
       <h1>{title}</h1>
       {ingress && <p class="ingress">{ingress}</p>}
     </div>

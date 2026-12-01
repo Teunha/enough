@@ -6,6 +6,7 @@ sektionHref: /om/varfor-vi-finns/
 ingress: Allt Enough visar ska gå att kontrollera. Här beskriver vi hur vi väljer siffror, hur vi visar osäkerhet och hur vi rättar fel.
 kontrollerad: 30 november 2026
 ---
+import { u } from '../../lib/url';
 import Kalla from '../../components/Kalla.astro';
 
 <div class="lofte">
@@ -35,7 +36,7 @@ Vi utgår i första hand från officiell statistik och oberoende expertorgan. Va
 1. Vi hänvisar alltid till ursprungskällan, aldrig till en nyhetsartikel, när det gäller siffror.
 2. Vi anger när uppgiften hämtades.
 3. När källor säger olika saker visar vi båda och förklarar varför de skiljer sig.
-4. Alla källor vi använder finns samlade på sidan [Källor](/om/kallor/).
+4. Alla källor vi använder finns samlade på sidan <a href={u('/om/kallor/')}>Källor</a>.
 
 ## Hur vi visar osäkerhet
 

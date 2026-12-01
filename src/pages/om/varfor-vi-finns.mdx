@@ -6,6 +6,7 @@ sektionHref: /om/varfor-vi-finns/
 ingress: Jorden är vårt gemensamma hushåll. Enough finns för att det ska bli lättare att se vad våra val kostar, och att välja annorlunda.
 kontrollerad: 30 november 2026
 ---
+import { u } from '../../lib/url';
 import Kalla from '../../components/Kalla.astro';
 
 <p class="stor">Vi lever inte bredvid naturen. Inte heller utanför den. Vi lever i den och av den.</p>
@@ -25,9 +26,9 @@ Vi tror att verklig förändring kan börja med att du och jag fattar medvetna o
 Enough samlar det som redan finns att veta och gör det lätt att förstå:
 
 <ol class="tre">
-  <li><a href="/var-star-vi/">Var står vi?</a><span>Hur det går med klimatmålen i Sverige, EU och världen, förklarat enkelt och med källor.</span></li>
-  <li><a href="/vem-gor-vad/">Vem gör vad?</a><span>Vad regeringen, partierna och bankerna faktiskt gör, beskrivet utifrån deras egna ord och beslut.</span></li>
-  <li><a href="/vad-kan-jag-gora/">Vad kan jag göra?</a><span>Vad din konsumtion betyder, och innan du köper något: vad det kostar klimatet och vilka alternativ som finns. Först att låta bli, sedan att köpa begagnat, och sist att välja ett bättre alternativ.</span></li>
+  <li><a href={u('/var-star-vi/')}>Var står vi?</a><span>Hur det går med klimatmålen i Sverige, EU och världen, förklarat enkelt och med källor.</span></li>
+  <li><a href={u('/vem-gor-vad/')}>Vem gör vad?</a><span>Vad regeringen, partierna och bankerna faktiskt gör, beskrivet utifrån deras egna ord och beslut.</span></li>
+  <li><a href={u('/vad-kan-jag-gora/')}>Vad kan jag göra?</a><span>Vad din konsumtion betyder, och innan du köper något: vad det kostar klimatet och vilka alternativ som finns. Först att låta bli, sedan att köpa begagnat, och sist att välja ett bättre alternativ.</span></li>
 </ol>
 
 ## Det vi tror på
@@ -35,7 +36,7 @@ Enough samlar det som redan finns att veta och gör det lätt att förstå:
 - **Kunskap före pekpinnar.** Vi visar fakta och låter dig dra dina egna slutsatser.
 - **Ärlighet före precision.** Hellre ungefärligt rätt än exakt fel, och alltid med källa.
 - **Ingen skuld, men ansvar.** Problemet är inte du som person, utan ett system som driver på konsumtion. Men varje val påverkar, och tillsammans blir de stora.
-- **Oberoende.** Ingen kan köpa ett bättre omdöme hos oss. Läs mer under [Metod](/om/metod/).
+- **Oberoende.** Ingen kan köpa ett bättre omdöme hos oss. Läs mer under <a href={u('/om/metod/')}>Metod</a>.
 
 Enough är ett ideellt projekt i sin början. Vill du hjälpa till, tipsa om källor eller säga vad du tycker? Hör av dig.
 

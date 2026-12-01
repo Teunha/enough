@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import '../styles/global.css';
 import { huvudmeny, sektioner } from '../data/nav';
 
@@ -9,7 +10,7 @@ interface Props {
 }
 const { title, description = 'Fakta om klimatet och vårt gemensamma hushåll.', kontrollerad } = Astro.props;
 const path = Astro.url.pathname;
-const aktiv = (href: string) => path.startsWith(href.replace(/\/$/, '')) && href !== '/';
+const aktiv = (href: string) => href !== '/' && path.startsWith(u(href).replace(/\/$/, ''));
 ---
 <!doctype html>
 <html lang="sv">
@@ -18,13 +19,13 @@ const aktiv = (href: string) => path.startsWith(href.replace(/\/$/, '')) && href
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title === 'Enough' ? title : `${title} | Enough`}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
   </head>
   <body>
     <a class="skip" href="#innehall">Hoppa till innehållet</a>
     <header class="sidhuvud">
       <div class="wrap rad">
-        <a class="logga" href="/" aria-label="Enough, till startsidan">
+        <a class="logga" href={u('/')} aria-label="Enough, till startsidan">
           <svg viewBox="0 0 40 40" aria-hidden="true" width="34" height="34">
             <path d="M20 4 L36 17 V36 H4 V17 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
             <circle cx="20" cy="25" r="7" fill="var(--sjo)" />
@@ -35,7 +36,7 @@ const aktiv = (href: string) => path.startsWith(href.replace(/\/$/, '')) && href
         <nav aria-label="Huvudmeny">
           <ul>
             {huvudmeny.map((l) => (
-              <li><a href={l.href} aria-current={aktiv(l.href) ? 'page' : undefined}>{l.namn}</a></li>
+              <li><a href={u(l.href)} aria-current={aktiv(l.href) ? 'page' : undefined}>{l.namn}</a></li>
             ))}
           </ul>
         </nav>
@@ -46,7 +47,7 @@ const aktiv = (href: string) => path.startsWith(href.replace(/\/$/, '')) && href
       <slot />
       {kontrollerad && (
         <div class="wrap">
-          <p class="kontroll">Senast kontrollerad mot källorna: {kontrollerad}. Hittar du ett fel? <a href="/om/metod/#rattelser">Så rättar vi</a>.</p>
+          <p class="kontroll">Senast kontrollerad mot källorna: {kontrollerad}. Hittar du ett fel? <a href={u('/om/metod/#rattelser')}>Så rättar vi</a>.</p>
         </div>
       )}
     </main>
@@ -57,11 +58,11 @@ const aktiv = (href: string) => path.startsWith(href.replace(/\/$/, '')) && href
         <div class="sidfot-grid">
           {sektioner.map((s) => (
             <div>
-              <a class="sidfot-rubrik" href={s.href}>{s.namn}</a>
+              <a class="sidfot-rubrik" href={u(s.href)}>{s.namn}</a>
               {s.sidor.length > 0 && (
                 <ul>
                   {s.sidor.map((p) => (
-                    <li>{p.klar ? <a href={p.href}>{p.namn}</a> : <span>{p.namn} <em>(kommer)</em></span>}</li>
+                    <li>{p.klar ? <a href={u(p.href)}>{p.namn}</a> : <span>{p.namn} <em>(kommer)</em></span>}</li>
                   ))}
                 </ul>
               )}
