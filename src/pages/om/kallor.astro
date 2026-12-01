@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import { kallor, nivaNamn, type Niva } from '../../data/kallor';
+
+const nivaer: Niva[] = [1, 2, 3, 4];
+const datum = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('sv-SE', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title="Källor" description="Alla källor som Enough använder, sorterade efter nivå." kontrollerad="30 november 2026">
+  <header class="wrap topp">
+    <p><a href="/om/varfor-vi-finns/">Om Enough</a></p>
+    <h1>Källor</h1>
+    <p class="ingress">Alla källor som sajten använder, sorterade efter nivå. Hur nivåerna fungerar står under <a href="/om/metod/">Metod</a>.</p>
+  </header>
+  <div class="wrap">
+    {nivaer.map((n) => {
+      const lista = kallor.filter((k) => k.niva === n);
+      return lista.length > 0 && (
+        <section>
+          <h2><span class={`nr n${n}`}>{n}</span> {nivaNamn[n]}</h2>
+          <ul class="lista">
+            {lista.map((k) => (
+              <li>
+                <a href={k.url}>{k.titel}</a>
+                <span>{k.namn}, hämtad {datum(k.hamtad)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    })}
+  </div>
+</Base>
+
+<style>
+  .topp { padding-block: clamp(2.5rem, 7vw, 5rem) 1rem; }
+  .topp > p:first-child a { color: var(--gran-mjuk); font-weight: 700; }
+  h2 { display: flex; align-items: center; gap: 0.7rem; font-size: var(--s2); }
+  .nr { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; font-size: 1.3rem; flex: none; }
+  .n1 { background: var(--gran); color: var(--vit); }
+  .n2 { background: var(--sjo); color: var(--vit); }
+  .n3 { border: 2px dashed var(--gran-mjuk); }
+  .n4 { border: 2px dotted var(--ronn); color: var(--ronn); }
+  .lista { list-style: none; padding: 0; max-width: var(--matt); }
+  .lista li { padding: 0.8rem 0; border-top: 1px solid var(--linje); margin: 0; }
+  .lista a { font-weight: 700; display: block; }
+  .lista span { font-size: var(--s-1); color: var(--gran-mjuk); }
+</style>

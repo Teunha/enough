@@ -1,0 +1,50 @@
+---
+layout: ../../layouts/Artikel.astro
+title: Varför vi finns
+sektion: Om Enough
+sektionHref: /om/varfor-vi-finns/
+ingress: Jorden är vårt gemensamma hushåll. Enough finns för att det ska bli lättare att se vad våra val kostar, och att välja annorlunda.
+kontrollerad: 30 november 2026
+---
+import Kalla from '../../components/Kalla.astro';
+
+<p class="stor">Vi lever inte bredvid naturen. Inte heller utanför den. Vi lever i den och av den.</p>
+
+Luften, vattnet, maten och klimatet är delar av vårt gemensamma hushåll, som *alla* på jorden delar och som våra barn och barnbarn ska fortsätta bo i. Just nu sliter vi ut det här hushållet, och det svåraste av allt är att vi inte kan bygga om det som man bygger om ett hus. Men vi kan glädjas åt att vi fortfarande bor i det, och att det är det enda och vackraste hushåll vi känner till.
+
+Mycket i vår ekonomi är byggt för att vi ska vilja ha mer. Den som säljer mer belönas, och priset betalas ofta någon annanstans, i luften och av människor vi aldrig ser. Det mesta av världens koldioxidutsläpp kommer fortfarande från fossila bränslen. <Kalla id="gcp-2026" />
+
+Ta kläderna. Varje säsong kommer nya kollektioner, nya reor och nya flöden av "nytt in", allt för att få oss att känna att det vi har inte räcker. Och det fungerar: varje person i Sverige köper i genomsnitt över 15 kilo textilier om året, många plagg hänger oanvända i garderoben, och hälften av det vi slänger hade kunnat användas av någon annan. <Kalla id="nv-textil" /> Det är inte konstigt att vi tappar kontakten med vår omgivning, när reklamen hela tiden försöker berätta för oss vad vi ska vilja ha och vi så sällan hinner fråga oss själva.
+
+Vi tror att verklig förändring kan börja med att du och jag fattar medvetna och välinformerade beslut, beslut som är våra egna och inte någon annans säljmål. Vår kontakt med företagen går genom det vi köper. När många väljer medvetet blir det en signal som ingen marknad kan bortse från.
+
+<p class="slut">Ett hushåll förändras inte av ett stort beslut, utan av miljoner små. Ingen kan rädda det ensam. Men tillsammans kan vi.</p>
+
+## Vad Enough gör
+
+Enough samlar det som redan finns att veta och gör det lätt att förstå:
+
+<ol class="tre">
+  <li><a href="/var-star-vi/">Var står vi?</a><span>Hur det går med klimatmålen i Sverige, EU och världen, förklarat enkelt och med källor.</span></li>
+  <li><a href="/vem-gor-vad/">Vem gör vad?</a><span>Vad regeringen, partierna och bankerna faktiskt gör, beskrivet utifrån deras egna ord och beslut.</span></li>
+  <li><a href="/vad-kan-jag-gora/">Vad kan jag göra?</a><span>Vad din konsumtion betyder, och innan du köper något: vad det kostar klimatet och vilka alternativ som finns. Först att låta bli, sedan att köpa begagnat, och sist att välja ett bättre alternativ.</span></li>
+</ol>
+
+## Det vi tror på
+
+- **Kunskap före pekpinnar.** Vi visar fakta och låter dig dra dina egna slutsatser.
+- **Ärlighet före precision.** Hellre ungefärligt rätt än exakt fel, och alltid med källa.
+- **Ingen skuld, men ansvar.** Problemet är inte du som person, utan ett system som driver på konsumtion. Men varje val påverkar, och tillsammans blir de stora.
+- **Oberoende.** Ingen kan köpa ett bättre omdöme hos oss. Läs mer under [Metod](/om/metod/).
+
+Enough är ett ideellt projekt i sin början. Vill du hjälpa till, tipsa om källor eller säga vad du tycker? Hör av dig.
+
+<style>{`
+  .stor { font-family: var(--rubrik); font-size: var(--s3); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin: 0.5rem 0 1.5rem; max-width: 20ch; }
+  .slut { font-family: var(--rubrik); font-size: var(--s2); font-weight: 700; line-height: 1.2; background: var(--gran); color: var(--bjork); padding: 1.5rem 1.8rem; border-radius: 40px 40px 40px 8px; margin: 2rem 0; }
+  .tre { list-style: none; padding: 0; counter-reset: t; display: grid; gap: 0.9rem; }
+  .tre li { counter-increment: t; position: relative; padding: 1rem 1.2rem 1rem 4.2rem; background: var(--lav); border-radius: var(--radie); margin: 0; }
+  .tre li::before { content: counter(t); position: absolute; left: 1rem; top: 0.9rem; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 50%; background: var(--gran); color: var(--bjork); font-family: var(--rubrik); font-weight: 800; }
+  .tre a { display: block; font-family: var(--rubrik); font-weight: 750; font-size: var(--s1); color: var(--gran); }
+  .tre span { font-size: var(--s-1); }
+`}</style>

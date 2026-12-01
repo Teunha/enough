@@ -1,0 +1,51 @@
+---
+// Mätare: hur långt vi har kommit mot ett mål. Alla värden räknas fram från start, nu och mål.
+import Kalla from './Kalla.astro';
+
+interface Props {
+  titel: string;
+  enhet: string;
+  start: { ar: number; varde: number };
+  nu: { ar: number; varde: number };
+  mal: { ar: number; varde: number };
+  kalla: string;
+  not?: string;
+}
+const { titel, enhet, start, nu, mal, kalla, not } = Astro.props;
+const total = start.varde - mal.varde;
+const klart = start.varde - nu.varde;
+const andel = Math.max(0, Math.min(1, klart / total));
+const kvar = nu.varde - mal.varde;
+const fmt = (v: number) => v.toLocaleString('sv-SE', { maximumFractionDigits: 1 });
+const pos = (v: number) => ((start.varde - v) / total) * 100;
+---
+<figure class="matare">
+  <figcaption>
+    <p class="titel">{titel}</p>
+    <p class="under">Ungefär {Math.round(andel * 100)} procent av vägen avklarad. Kvar: ca {fmt(kvar)} {enhet}.</p>
+  </figcaption>
+  <div class="bana" role="img" aria-label={`${titel}. Från ${fmt(start.varde)} år ${start.ar} till ${fmt(nu.varde)} år ${nu.ar}. Målet ${mal.ar} är ${fmt(mal.varde)} ${enhet}.`}>
+    <div class="fyllt" style={`width:${andel * 100}%`}></div>
+    <div class="punkt start" style="left:0%"><span>{start.ar}<br /><b>ca {fmt(start.varde)}</b></span></div>
+    <div class="punkt nu" style={`left:${pos(nu.varde)}%`}><span>{nu.ar}<br /><b>ca {fmt(nu.varde)}</b></span></div>
+    <div class="punkt mal" style="left:100%"><span>Mål {mal.ar}<br /><b>ca {fmt(mal.varde)}</b></span></div>
+  </div>
+  <p class="fot">{enhet[0].toUpperCase() + enhet.slice(1)}. Källa: <Kalla id={kalla} />{not && <> {not}</>}</p>
+</figure>
+
+<style>
+  .matare { margin: 2.5rem 0; background: var(--gran); color: var(--bjork); border-radius: var(--radie); padding: clamp(1.2rem, 3vw, 2rem) clamp(1.4rem, 4vw, 2.6rem) 1.4rem; }
+  .titel { font-family: var(--rubrik); font-size: var(--s2); font-weight: 750; line-height: 1.1; margin: 0 0 0.3rem; letter-spacing: -0.02em; }
+  .under { margin: 0 0 3.2rem; opacity: 0.9; }
+  .bana { position: relative; height: 1.2rem; background: repeating-linear-gradient(90deg, #2f4d45 0 10px, #24423a 10px 20px); border-radius: 999px; margin: 0 1.2rem 4.5rem; }
+  .fyllt { position: absolute; inset: 0 auto 0 0; background: var(--lav); border-radius: 999px; }
+  .punkt { position: absolute; top: 50%; width: 1.6rem; height: 1.6rem; transform: translate(-50%, -50%); border-radius: 50%; border: 4px solid var(--gran); background: var(--lav); }
+  .punkt.nu { background: var(--havtorn); }
+  .punkt.mal { background: var(--bjork); outline: 3px dashed var(--bjork); outline-offset: 3px; }
+  .punkt span { position: absolute; top: 2rem; left: 50%; transform: translateX(-50%); font-size: var(--s-1); text-align: center; white-space: nowrap; line-height: 1.3; }
+  .punkt.start span { left: 0; transform: none; text-align: left; }
+  .punkt.mal span { left: auto; right: 0; transform: none; text-align: right; }
+  .punkt b { font-family: var(--rubrik); font-size: 1.15rem; }
+  .fot { font-size: var(--s-1); opacity: 0.85; margin: 0; }
+  .fot :global(.kalla) { background: var(--bjork); }
+</style>

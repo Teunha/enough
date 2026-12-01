@@ -1,0 +1,28 @@
+---
+// En stor siffra i en mjuk, ojämn stenform. Varianten styr färg och form.
+interface Props {
+  tal: string;
+  enhet?: string;
+  ton?: 'gran' | 'sjo' | 'lav' | 'ronn';
+  form?: 1 | 2 | 3;
+}
+const { tal, enhet, ton = 'gran', form = 1 } = Astro.props;
+---
+<figure class={`sten ton-${ton} form-${form}`}>
+  <p class="tal">{tal}{enhet && <span class="enhet">{enhet}</span>}</p>
+  <figcaption><slot /></figcaption>
+</figure>
+
+<style>
+  .sten { margin: 0; padding: 1.6rem 1.6rem 1.5rem; display: flex; flex-direction: column; justify-content: center; min-height: 12rem; }
+  .form-1 { border-radius: 62% 38% 46% 54% / 48% 56% 44% 52%; }
+  .form-2 { border-radius: 42% 58% 60% 40% / 55% 45% 55% 45%; }
+  .form-3 { border-radius: 55% 45% 38% 62% / 42% 52% 48% 58%; }
+  .tal { font-family: var(--rubrik); font-size: var(--s3); font-weight: 800; line-height: 1; margin: 0 0 0.4rem; letter-spacing: -0.03em; }
+  .enhet { display: block; font-size: 0.4em; font-weight: 650; letter-spacing: 0; margin-top: 0.25em; }
+  figcaption { font-size: var(--s-1); line-height: 1.4; max-width: 24ch; }
+  .ton-gran { background: var(--gran); color: var(--bjork); }
+  .ton-sjo { background: var(--sjo); color: var(--vit); }
+  .ton-lav { background: var(--lav); color: var(--gran); }
+  .ton-ronn { background: var(--ronn); color: var(--vit); }
+</style>

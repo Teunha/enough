@@ -1,0 +1,37 @@
+---
+// "Så mycket är det": översätter en stor siffra till något vardagligt.
+// Innehållet är huvudtexten; "berakning" visar hur jämförelsen är gjord.
+interface Props { berakning: string }
+const { berakning } = Astro.props;
+---
+<aside class="bubbla" aria-label="Så mycket är det">
+  <p class="etikett">Så mycket är det</p>
+  <div class="innehall"><slot /></div>
+  <p class="berakning"><strong>Så har vi räknat:</strong> {berakning}</p>
+</aside>
+
+<style>
+  .bubbla {
+    position: relative;
+    background: var(--havtorn);
+    color: var(--gran);
+    border-radius: 28px 28px 28px 6px;
+    padding: 1.4rem 1.6rem 1.2rem;
+    margin: 2.2rem 0 2.6rem;
+    max-width: 46rem;
+  }
+  .bubbla::after {
+    /* pratbubblans spets */
+    content: ''; position: absolute; left: 0; bottom: -18px;
+    border-left: 22px solid var(--havtorn); border-bottom: 18px solid transparent;
+  }
+  .etikett {
+    font-family: var(--rubrik); font-weight: 800; font-size: var(--s-1);
+    display: inline-block; background: var(--gran); color: var(--havtorn);
+    padding: 0.25em 0.75em; border-radius: 999px; margin: 0 0 0.8rem;
+  }
+  .innehall { font-family: var(--rubrik); font-size: var(--s2); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+  .innehall :global(p) { margin: 0 0 0.4em; }
+  .innehall :global(strong) { font-weight: 800; background: var(--havtorn-ljus); padding: 0 0.15em; border-radius: 4px; }
+  .berakning { font-size: var(--s-1); line-height: 1.45; margin: 0.9rem 0 0; max-width: 60ch; }
+</style>

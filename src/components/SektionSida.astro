@@ -1,0 +1,42 @@
+---
+// Översiktssida för en sektion: visar sektionens sidor, klara och kommande.
+import Base from '../layouts/Base.astro';
+import { sektioner } from '../data/nav';
+
+interface Props { href: string; ingress: string }
+const { href, ingress } = Astro.props;
+const s = sektioner.find((x) => x.href === href)!;
+---
+<Base title={s.namn} description={ingress}>
+  <header class="wrap topp">
+    <h1>{s.namn}</h1>
+    <p class="ingress">{ingress}</p>
+  </header>
+  <div class="wrap">
+    {s.sidor.length > 0 ? (
+      <ul class="kort">
+        {s.sidor.map((p) => (
+          <li class={p.klar ? 'klar' : 'kommande'}>
+            {p.klar ? <a href={p.href}>{p.namn}</a> : <span class="namn">{p.namn}</span>}
+            <span class="status">{p.klar ? 'Läs sidan' : 'Kommer snart'}</span>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="kommer">Den här delen av Enough är under arbete. Läs gärna <a href="/var-star-vi/sveriges-klimatmal/">Sveriges klimatmål</a> så länge.</p>
+    )}
+  </div>
+</Base>
+
+<style>
+  .topp { padding-block: clamp(2.5rem, 7vw, 5rem) 1.5rem; }
+  .kort { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .kort li { margin: 0; border-radius: var(--radie); padding: 1.4rem; min-height: 9rem; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+  .klar { background: var(--gran); color: var(--bjork); }
+  .klar a { color: var(--bjork); text-decoration: none; font-family: var(--rubrik); font-size: var(--s2); font-weight: 750; line-height: 1.1; }
+  .klar a::after { content: ''; position: absolute; inset: 0; }
+  .klar:hover { background: #1b4a3f; }
+  .kommande { border: 2px dashed var(--linje); color: var(--gran-mjuk); }
+  .namn { font-family: var(--rubrik); font-size: var(--s1); font-weight: 650; }
+  .status { font-size: var(--s-1); font-weight: 700; }
+</style>

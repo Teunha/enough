@@ -1,0 +1,28 @@
+---
+// Layout för innehållssidor (används av .mdx-filerna).
+import Base from './Base.astro';
+
+const { frontmatter } = Astro.props;
+const { title, ingress, sektion, sektionHref, kontrollerad, description } = frontmatter;
+---
+<Base title={title} description={description ?? ingress} kontrollerad={kontrollerad}>
+  <header class="sidtopp">
+    <div class="wrap">
+      {sektion && <p class="spar"><a href={sektionHref}>{sektion}</a></p>}
+      <h1>{title}</h1>
+      {ingress && <p class="ingress">{ingress}</p>}
+    </div>
+  </header>
+  <div class="wrap">
+    <article class="prose">
+      <slot />
+    </article>
+  </div>
+</Base>
+
+<style>
+  .sidtopp { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(1.5rem, 4vw, 2.5rem); }
+  .spar { margin: 0 0 1rem; font-weight: 700; }
+  .spar a { color: var(--gran-mjuk); }
+  .sidtopp h1 { max-width: 16ch; }
+</style>

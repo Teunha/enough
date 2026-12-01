@@ -1,0 +1,110 @@
+/* Enough – designsystem
+   Färger från nordisk natur. Havtornsgult är sajtens kännetecken och används
+   bara för "Så mycket är det"-jämförelserna och fokusmarkering. */
+
+@import '@fontsource-variable/schibsted-grotesk';
+@import '@fontsource/atkinson-hyperlegible-next/400.css';
+@import '@fontsource/atkinson-hyperlegible-next/400-italic.css';
+@import '@fontsource/atkinson-hyperlegible-next/700.css';
+
+:root {
+  /* Färger */
+  --gran: #12312a;        /* text, mörka ytor */
+  --gran-mjuk: #3d5a52;   /* sekundär text */
+  --bjork: #f4f7f3;       /* bakgrund */
+  --lav: #dde9d5;         /* bandytor */
+  --sjo: #1f5f9e;         /* data, länkar */
+  --sjo-ljus: #d6e4f2;
+  --havtorn: #f2b31b;     /* Så mycket är det */
+  --havtorn-ljus: #fde9b3;
+  --ronn: #b23a2a;        /* varning, avstånd till mål */
+  --vit: #ffffff;
+  --linje: #c4d3c7;
+
+  /* Typografi */
+  --rubrik: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --text: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, sans-serif;
+
+  /* Typskala (ungefär 1.25), flytande på större skärmar */
+  --s-1: 0.875rem;
+  --s0: 1.125rem;
+  --s1: 1.35rem;
+  --s2: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem);
+  --s3: clamp(2.1rem, 1.6rem + 2.2vw, 3.2rem);
+  --s4: clamp(2.8rem, 1.8rem + 4.5vw, 5.6rem);
+  --s5: clamp(3.4rem, 2rem + 7vw, 8.5rem);
+
+  --matt: 68ch;
+  --bred: 1100px;
+  --radie: 18px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bjork);
+  color: var(--gran);
+  font-family: var(--text);
+  font-size: var(--s0);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--rubrik);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5em;
+  text-wrap: balance;
+}
+h1 { font-size: var(--s4); font-weight: 750; }
+h2 { font-size: var(--s3); font-weight: 700; margin-top: 2.2em; }
+h3 { font-size: var(--s2); font-weight: 650; margin-top: 1.6em; }
+
+p, ul, ol { margin: 0 0 1.1em; }
+p { text-wrap: pretty; }
+li + li { margin-top: 0.35em; }
+strong { font-weight: 700; }
+
+a { color: var(--sjo); text-underline-offset: 0.18em; text-decoration-thickness: 0.08em; }
+a:hover { text-decoration-thickness: 0.16em; }
+
+:focus-visible {
+  outline: 3px solid var(--havtorn);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip {
+  position: absolute; left: -999px; top: 0;
+  background: var(--gran); color: var(--vit); padding: 0.6em 1em; z-index: 10;
+}
+.skip:focus { left: 1rem; top: 1rem; }
+
+/* Layout */
+.wrap { max-width: var(--bred); margin-inline: auto; padding-inline: clamp(1.1rem, 4vw, 2.5rem); }
+.prose { max-width: var(--matt); }
+.band { background: var(--lav); padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.band > .wrap > :first-child { margin-top: 0; }
+
+/* Ingress */
+.ingress { font-size: var(--s1); line-height: 1.5; color: var(--gran); max-width: 60ch; }
+
+/* Tabeller */
+.tabell-wrap { overflow-x: auto; margin: 1.5em 0 2em; }
+table { border-collapse: collapse; width: 100%; font-size: var(--s-1); background: var(--vit); border-radius: 12px; overflow: hidden; }
+th, td { text-align: left; padding: 0.7em 0.9em; vertical-align: top; }
+th { background: var(--gran); color: var(--bjork); font-weight: 700; }
+tr + tr td { border-top: 1px solid var(--linje); }
+
+/* Platshållare för innehåll som kommer */
+.kommer {
+  border: 2px dashed var(--linje); border-radius: var(--radie);
+  padding: 1.2em 1.4em; color: var(--gran-mjuk); background: var(--vit);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

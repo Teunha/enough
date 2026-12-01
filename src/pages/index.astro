@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import Sten from '../components/Sten.astro';
+import SaMycket from '../components/SaMycket.astro';
+import Kalla from '../components/Kalla.astro';
+---
+<Base title="Enough" description="Fakta om klimatet och vårt gemensamma hushåll. Var står vi, vem gör vad och vad kan jag göra?">
+  <section class="hjalte">
+    <div class="wrap hjalte-grid">
+      <div>
+        <h1>Vi bor alla i samma hushåll.</h1>
+        <p class="ingress">Enough samlar fakta om klimatet på ett ställe och gör den lätt att förstå. Med källor till allt, och utan pekpinnar.</p>
+      </div>
+      <svg class="hus" viewBox="0 0 320 300" role="img" aria-label="Ett hus vars innehåll är jordklotet">
+        <path d="M160 14 L304 128 V286 H16 V128 Z" fill="var(--lav)" stroke="var(--gran)" stroke-width="10" stroke-linejoin="round" />
+        <circle cx="160" cy="196" r="72" fill="var(--sjo)" />
+        <path d="M104 170 c18 -14 34 -4 46 8 s30 22 44 4 M98 214 c20 10 40 -8 58 2 s34 16 62 -6" fill="none" stroke="var(--lav)" stroke-width="9" stroke-linecap="round" />
+        <circle cx="236" cy="84" r="16" fill="var(--havtorn)" />
+      </svg>
+    </div>
+  </section>
+
+  <nav class="wrap ingangar" aria-label="Tre ingångar">
+    <a class="ingang i1" href="/var-star-vi/">
+      <span class="fraga">Var står vi?</span>
+      <span class="svar">Hur det går med klimatmålen i Sverige, EU och världen.</span>
+    </a>
+    <a class="ingang i2" href="/vem-gor-vad/">
+      <span class="fraga">Vem gör vad?</span>
+      <span class="svar">Vad regeringen, partierna och bankerna faktiskt gör.</span>
+    </a>
+    <a class="ingang i3" href="/vad-kan-jag-gora/">
+      <span class="fraga">Vad kan jag göra?</span>
+      <span class="svar">Vad din konsumtion betyder, och vad du kan tänka på innan du köper.</span>
+    </a>
+  </nav>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Läget i Sverige just nu</h2>
+      <div class="stenar">
+        <Sten tal="46,7" enhet="miljoner ton" ton="gran" form={1}>Sveriges utsläpp 2025, preliminärt <Kalla id="nv-utslapp" /></Sten>
+        <Sten tal="7,6" enhet="ton" ton="sjo" form={2}>Utsläpp per person och år från vår konsumtion, även i andra länder <Kalla id="nv-konsumtion-person" /></Sten>
+        <Sten tal="Ökar" ton="ronn" form={3}>Avståndet till klimatmålen, enligt Naturvårdsverket <Kalla id="nv-press-2026" /></Sten>
+      </div>
+      <SaMycket berakning="Transporternas gap till 2030-målet: 10,6 miljoner ton (Naturvårdsverket). Folkmängd 2025: 10,6 miljoner (SCB).">
+        Transporterna behöver minska sina utsläpp med ungefär <strong>ett ton för varje person i Sverige</strong> till 2030.
+      </SaMycket>
+      <p><a class="knapp" href="/var-star-vi/sveriges-klimatmal/">Läs om Sveriges klimatmål</a></p>
+    </div>
+  </section>
+
+  <section class="wrap varfor">
+    <p class="citat">Ett hushåll förändras inte av ett stort beslut, utan av miljoner små. Ingen kan rädda det ensam. Men tillsammans kan vi.</p>
+    <p><a href="/om/varfor-vi-finns/">Varför Enough finns</a> · <a href="/om/metod/">Så arbetar vi med fakta</a></p>
+  </section>
+</Base>
+
+<style>
+  .hjalte { padding-block: clamp(2.5rem, 8vw, 6rem) clamp(2rem, 5vw, 3.5rem); }
+  .hjalte-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem; align-items: center; }
+  .hjalte h1 { font-size: var(--s5); line-height: 0.95; letter-spacing: -0.04em; max-width: 11ch; }
+  .hus { width: 100%; max-width: 340px; justify-self: end; }
+  @media (max-width: 720px) {
+    .hjalte-grid { grid-template-columns: 1fr; }
+    .hus { max-width: 200px; justify-self: start; order: -1; }
+  }
+
+  .ingangar { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; padding-bottom: clamp(3rem, 7vw, 5rem); }
+  .ingang { display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; min-height: 15rem; padding: 1.6rem; text-decoration: none; transition: transform 0.15s ease; }
+  .ingang:hover { transform: translateY(-3px); }
+  .fraga { font-family: var(--rubrik); font-size: var(--s3); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+  .svar { font-size: var(--s-1); max-width: 26ch; line-height: 1.4; }
+  @media (max-width: 560px) { .ingang { min-height: 9rem; gap: 1.2rem; } }
+  .i1 { background: var(--gran); color: var(--bjork); border-radius: 48px 48px 48px 10px; }
+  .i2 { background: var(--sjo); color: var(--vit); border-radius: 10px 48px 48px 48px; }
+  .i3 { background: var(--havtorn); color: var(--gran); border-radius: 48px 10px 48px 48px; }
+
+  .band h2 { margin-top: 0; }
+  .stenar { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin: 1.5rem 0 1rem; }
+  .stenar :global(.kalla) { font-size: 0.7rem; margin-top: 0.4rem; }
+  .knapp { display: inline-block; background: var(--gran); color: var(--bjork); padding: 0.8em 1.3em; border-radius: 999px; font-weight: 700; text-decoration: none; }
+  .knapp:hover { background: #1b4a3f; }
+
+  .varfor { padding-block: clamp(3rem, 8vw, 5.5rem) 0; }
+  .citat { font-family: var(--rubrik); font-size: var(--s3); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; max-width: 22ch; }
+</style>

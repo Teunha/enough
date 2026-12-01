@@ -1,0 +1,52 @@
+---
+// Liggande stapeldiagram som ritas direkt från en datafil. Ingen JavaScript i webbläsaren.
+import Kalla from './Kalla.astro';
+
+interface Rad { sektor: string; varde: number; ca?: boolean; markera?: boolean }
+interface Props {
+  data: { titel: string; enhet: string; ar: number; preliminar?: boolean; total?: number; kalla: string; not?: string; rader: Rad[] };
+}
+const { data } = Astro.props;
+const max = Math.max(...data.rader.map((r) => r.varde));
+const fmt = (v: number) => v.toLocaleString('sv-SE', { maximumFractionDigits: 1 });
+---
+<figure class="diagram">
+  <figcaption>
+    <p class="titel">{data.titel}</p>
+    <p class="under">
+      {data.enhet[0].toUpperCase() + data.enhet.slice(1)}, {data.ar}{data.preliminar && ', preliminärt'}.
+      {data.total && <> Totalt {fmt(data.total)}.</>}
+    </p>
+  </figcaption>
+  <ol class="staplar">
+    {data.rader.map((r) => (
+      <li class={r.markera ? 'markerad' : ''}>
+        <span class="namn">{r.sektor}</span>
+        <span class="spar">
+          <span class="stapel" style={`--b:${(r.varde / max) * 100}%`}></span>
+          <span class="varde">{r.ca && 'ca '}{fmt(r.varde)}</span>
+        </span>
+      </li>
+    ))}
+  </ol>
+  <p class="fot">Källa: <Kalla id={data.kalla} />{data.not && <> {data.not}</>}</p>
+</figure>
+
+<style>
+  .diagram { margin: 2.5rem 0; background: var(--vit); border-radius: var(--radie); padding: clamp(1.2rem, 3vw, 2rem); border: 2px solid var(--gran); }
+  .titel { font-family: var(--rubrik); font-size: var(--s2); font-weight: 750; line-height: 1.1; margin: 0 0 0.3rem; letter-spacing: -0.02em; }
+  .under { color: var(--gran-mjuk); font-size: var(--s-1); margin: 0 0 1.4rem; }
+  .staplar { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
+  .staplar li { display: grid; grid-template-columns: minmax(9rem, 15rem) 1fr; align-items: center; gap: 0.9rem; margin: 0; }
+  .namn { text-align: right; font-size: var(--s-1); font-weight: 700; line-height: 1.2; }
+  .spar { display: flex; align-items: center; gap: 0.6rem; }
+  .stapel { display: block; height: 1.7rem; width: calc(var(--b) * 0.85); min-width: 6px; background: #b9c7bd; border-radius: 4px 999px 999px 4px; }
+  .markerad .stapel { background: var(--sjo); }
+  .markerad .namn, .markerad .varde { color: var(--sjo); }
+  .varde { font-family: var(--rubrik); font-weight: 700; white-space: nowrap; }
+  .fot { font-size: var(--s-1); color: var(--gran-mjuk); margin: 1.3rem 0 0; }
+  @media (max-width: 560px) {
+    .staplar li { grid-template-columns: 1fr; gap: 0.2rem; }
+    .namn { text-align: left; }
+  }
+</style>

@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+import { huvudmeny, sektioner } from '../data/nav';
+
+interface Props {
+  title: string;
+  description?: string;
+  kontrollerad?: string; // datum då sidan senast kontrollerades mot källorna, t.ex. "30 november 2026"
+}
+const { title, description = 'Fakta om klimatet och vårt gemensamma hushåll.', kontrollerad } = Astro.props;
+const path = Astro.url.pathname;
+const aktiv = (href: string) => path.startsWith(href.replace(/\/$/, '')) && href !== '/';
+---
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === 'Enough' ? title : `${title} | Enough`}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#innehall">Hoppa till innehållet</a>
+    <header class="sidhuvud">
+      <div class="wrap rad">
+        <a class="logga" href="/" aria-label="Enough, till startsidan">
+          <svg viewBox="0 0 40 40" aria-hidden="true" width="34" height="34">
+            <path d="M20 4 L36 17 V36 H4 V17 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+            <circle cx="20" cy="25" r="7" fill="var(--sjo)" />
+            <path d="M15.5 23.5 q3 -3 5 0 q2 3 4.5 -0.5" fill="none" stroke="var(--lav)" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <span>Enough</span>
+        </a>
+        <nav aria-label="Huvudmeny">
+          <ul>
+            {huvudmeny.map((l) => (
+              <li><a href={l.href} aria-current={aktiv(l.href) ? 'page' : undefined}>{l.namn}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="innehall">
+      <slot />
+      {kontrollerad && (
+        <div class="wrap">
+          <p class="kontroll">Senast kontrollerad mot källorna: {kontrollerad}. Hittar du ett fel? <a href="/om/metod/#rattelser">Så rättar vi</a>.</p>
+        </div>
+      )}
+    </main>
+
+    <footer class="sidfot">
+      <div class="wrap">
+        <p class="sidfot-rad">Fakta om vårt gemensamma hushåll, med källor till allt.</p>
+        <div class="sidfot-grid">
+          {sektioner.map((s) => (
+            <div>
+              <a class="sidfot-rubrik" href={s.href}>{s.namn}</a>
+              {s.sidor.length > 0 && (
+                <ul>
+                  {s.sidor.map((p) => (
+                    <li>{p.klar ? <a href={p.href}>{p.namn}</a> : <span>{p.namn} <em>(kommer)</em></span>}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+        </div>
+        <p class="liten">Enough är ett ideellt projekt utan budget, byggt på öppna data. Vi tar inte emot pengar från företag vi beskriver. Riksdagens öppna data används men riksdagen står inte bakom tjänsten.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .sidhuvud { background: var(--bjork); border-bottom: 2px solid var(--gran); position: sticky; top: 0; z-index: 5; }
+  .rad { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.8rem; flex-wrap: wrap; }
+  .logga { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--gran); text-decoration: none; font-family: var(--rubrik); font-weight: 800; font-size: 1.6rem; letter-spacing: -0.03em; }
+  nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; margin: 0; padding: 0; }
+  nav li + li { margin-top: 0; }
+  nav a { color: var(--gran); text-decoration: none; font-weight: 700; padding: 0.3em 0.1em; border-bottom: 3px solid transparent; }
+  nav a:hover { border-color: var(--linje); }
+  nav a[aria-current='page'] { border-color: var(--sjo); }
+
+  .kontroll { font-size: var(--s-1); color: var(--gran-mjuk); margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--linje); }
+
+  .sidfot { background: var(--gran); color: var(--bjork); margin-top: 5rem; padding-block: 3.5rem 2.5rem; }
+  .sidfot a { color: var(--bjork); }
+  .sidfot-rad { font-family: var(--rubrik); font-size: var(--s2); font-weight: 650; line-height: 1.15; max-width: 24ch; margin-bottom: 2.5rem; }
+  .sidfot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1.5rem 2rem; font-size: var(--s-1); }
+  .sidfot-rubrik { font-weight: 700; text-decoration: none; display: block; margin-bottom: 0.4rem; }
+  .sidfot ul { list-style: none; padding: 0; margin: 0; }
+  .sidfot em { opacity: 0.7; }
+  .liten { font-size: var(--s-1); opacity: 0.8; margin-top: 2.5rem; max-width: 70ch; }
+</style>

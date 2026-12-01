@@ -1,0 +1,18 @@
+{
+  "titel": "Transporterna är Sveriges största utsläppskälla",
+  "enhet": "miljoner ton koldioxidekvivalenter",
+  "ar": 2025,
+  "preliminar": true,
+  "total": 46.7,
+  "kalla": "nv-utslapp",
+  "not": "Uppvärmning av bostäder och lokaler saknas i den preliminära statistiken.",
+  "rader": [
+    { "sektor": "Inrikes transporter", "varde": 17, "ca": true, "markera": true },
+    { "sektor": "Industri", "varde": 13.7, "ca": false },
+    { "sektor": "Jordbruk", "varde": 6.5, "ca": true },
+    { "sektor": "El och fjärrvärme", "varde": 3.8, "ca": false },
+    { "sektor": "Arbetsmaskiner", "varde": 3.2, "ca": false },
+    { "sektor": "Produkter och lösningsmedel", "varde": 1.0, "ca": true },
+    { "sektor": "Avfall", "varde": 0.9, "ca": true }
+  ]
+}

@@ -1,0 +1,114 @@
+---
+layout: ../../layouts/Artikel.astro
+title: Metod
+sektion: Om Enough
+sektionHref: /om/varfor-vi-finns/
+ingress: Allt Enough visar ska gå att kontrollera. Här beskriver vi hur vi väljer siffror, hur vi visar osäkerhet och hur vi rättar fel.
+kontrollerad: 30 november 2026
+---
+import Kalla from '../../components/Kalla.astro';
+
+<div class="lofte">
+<h2 class="lofte-rubrik">Kort version</h2>
+
+- Varje siffra har en källa och ett datum, och en länk dit.
+- Varje källa har en **nivå** som visar vilken sorts uppgift det är.
+- När en siffra är osäker säger vi det. Hellre ett ungefärligt svar som stämmer än ett exakt som inte gör det.
+- Vi beskriver partier och regering utifrån vad de själva säger och vad de faktiskt beslutar, aldrig utifrån egna omdömen.
+- Vi tar inte emot pengar från företag vi beskriver.
+- Hittar du ett fel? Säg till, så rättar vi det och visar vad som ändrats.
+</div>
+
+## Var kommer siffrorna ifrån?
+
+Vi utgår i första hand från officiell statistik och oberoende expertorgan. Varje uppgift märks med en av fyra nivåer. Etiketten ser ut så här: <Kalla id="nv-utslapp" />. Siffran i cirkeln är nivån, och klickar du på etiketten kommer du till källan.
+
+<div class="nivaer">
+  <div class="niva n1"><span class="nr">1</span><h3>Officiell statistik</h3><p>Myndigheters statistik, lagar och rapporter, till exempel Naturvårdsverket och SCB. Visas som fakta, med källa och datum.</p></div>
+  <div class="niva n2"><span class="nr">2</span><h3>Oberoende expertorgan</h3><p>Till exempel Klimatpolitiska rådet, IPCC och forskare vid universitet. Visas som en bedömning, med vem som gjort den.</p></div>
+  <div class="niva n3"><span class="nr">3</span><h3>Ideell granskning</h3><p>Granskningar från organisationer, till exempel Fair Finance Guide. Vi anger hur granskningen gjorts och vad den inte mäter.</p></div>
+  <div class="niva n4"><span class="nr">4</span><h3>Företagets egna uppgifter</h3><p>Hållbarhetsrapporter och klimatmål som företag själva rapporterat. Alltid tydligt märkt som företagets egna uppgifter.</p></div>
+</div>
+
+**Våra regler för källor:**
+
+1. Vi hänvisar alltid till ursprungskällan, aldrig till en nyhetsartikel, när det gäller siffror.
+2. Vi anger när uppgiften hämtades.
+3. När källor säger olika saker visar vi båda och förklarar varför de skiljer sig.
+4. Alla källor vi använder finns samlade på sidan [Källor](/om/kallor/).
+
+## Hur vi visar osäkerhet
+
+Alla siffror är inte lika säkra. Vi visar det med fasta ord:
+
+<div class="tabell-wrap">
+
+| Ord | Betyder | Exempel |
+| --- | --- | --- |
+| **preliminär** | Första siffran från källan; kan justeras när slutlig statistik kommer | Sveriges utsläpp 2025 |
+| **ca** | Avrundat eller ungefärligt värde | ca 17 miljoner ton |
+| **uppskattning** | Beräknat av källan eller av oss utifrån andra uppgifter; beräkningen visas | Utsläpp från en t-tröja |
+| **intervall** | Det rimliga spannet när ett exakt värde inte går att ge | "mellan X och Y kg" för en produkt |
+| **scenario** | En bedömning av framtiden som bygger på antaganden | Om Sverige når målet till 2030 |
+
+</div>
+
+När vi själva räknar fram en uppgift, till exempel klimatavtrycket för en produkt, anger vi också hur säker den är: **hög**, **medel** eller **låg** säkerhet, med en mening om varför.
+
+Vi är hellre ungefärligt rätt än exakt fel. Målet är att du ska få en rättvisande bild av storleksordningen, inte en falsk precision.
+
+## Jämförelser: "Så mycket är det"
+
+Stora tal är svåra att föreställa sig. Därför översätter vi ibland en siffra till något vardagligt, i en gul pratbubbla. Så här gör vi:
+
+1. **Bara källbelagda siffror.** Varje jämförelse bygger på uppgifter från våra källor, och beräkningen visas under bubblan.
+2. **Avrundat och märkt "ungefär".** En jämförelse är aldrig mer exakt än siffrorna den bygger på.
+3. **Lika med lika.** Ett år jämförs med ett år, per person med per person.
+4. **Varken förminska eller förstora.** Jämförelsen ska ge samma känsla för storleken som den ursprungliga siffran. Vi använder aldrig en jämförelse för att chocka.
+5. **Vi väljer bort missvisande jämförelser.** Ett exempel: vi jämför inte med hushållsel, eftersom svensk el har så låga utsläpp att jämförelsen skulle ge en skev bild.
+
+## Partier och politik
+
+Enough tar inte ställning för eller emot något parti. När vi beskriver politik följer vi fyra regler:
+
+1. **Partiernas egna ord.** Vi beskriver vad varje parti vill utifrån partiets egna program och uttalanden, med källa.
+2. **Vad som faktiskt beslutas.** Vi visar hur partierna har röstat i riksdagen, utifrån riksdagens öppna data.
+3. **Samma format för alla.** Alla partier beskrivs med samma frågor, samma längd och i samma ordning.
+4. **Inga egna betyg.** Om vi visar en bedömning av hur politiken påverkar klimatmålen kommer den från ett oberoende organ, som Klimatpolitiska rådet eller Naturvårdsverket, och vi anger vem som gjort den.
+
+Enough använder riksdagens öppna data men är inte kopplat till Sveriges riksdag, och riksdagen står inte bakom tjänsten.
+
+<h2 id="rattelser">Uppdateringar och rättelser</h2>
+
+- **Senast kontrollerad.** Varje sida visar när innehållet senast kontrollerades mot källorna.
+- **När ny statistik kommer** uppdaterar vi sidan och skriver vad som ändrats, till exempel när en preliminär siffra ersätts av en slutlig.
+- **Fel rättas öppet.** Rättelsen visas på sidan och i en samlad rättelselogg. Vi ändrar aldrig tyst.
+- **Rätt till svar.** Företag, organisationer och partier som beskrivs på Enough kan kontakta oss om de anser att något är fel eller saknas. Vi prövar det mot källorna och svarar.
+- **Tips välkomnas.** Alla kan höra av sig med förbättringar eller nya källor.
+
+## Oberoende
+
+**Det här gör vi aldrig:**
+
+- tar emot pengar eller ersättning från företag som vi beskriver eller betygsätter
+- använder provisionslänkar till företag som vi beskriver
+- säljer eller delar uppgifter om dig som besöker sidan
+- låter någon betala för att få ett bättre omdöme eller synas mer
+
+**Så drivs Enough i dag:** som ett ideellt projekt utan budget, byggt på fri programvara och öppna data. Om Enough i framtiden får finansiering redovisar vi varifrån den kommer på den här sidan.
+
+Koden och metoden är öppen, så att vem som helst kan granska hur siffrorna tas fram.
+
+<style>{`
+  .lofte { background: var(--gran); color: var(--bjork); border-radius: var(--radie); padding: clamp(1.3rem, 4vw, 2.2rem); }
+  .lofte-rubrik { margin-top: 0; font-size: var(--s2); }
+  .nivaer { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
+  .niva { position: relative; background: var(--vit); border-radius: var(--radie); padding: 1.2rem 1.2rem 1rem 1.2rem; border: 2px solid var(--gran); }
+  .niva h3 { margin: 0.6rem 0 0.4rem; font-size: var(--s1); }
+  .niva p { font-size: var(--s-1); margin: 0; }
+  .niva .nr { display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; font-family: var(--rubrik); font-weight: 800; font-size: 1.4rem; }
+  .n1 .nr { background: var(--gran); color: var(--vit); }
+  .n2 { border-color: var(--sjo); } .n2 .nr { background: var(--sjo); color: var(--vit); }
+  .n3 { border-style: dashed; border-color: var(--gran-mjuk); } .n3 .nr { border: 2px solid var(--gran-mjuk); }
+  .n4 { border-style: dotted; border-color: var(--ronn); } .n4 .nr { border: 2px dotted var(--ronn); color: var(--ronn); }
+`}</style>

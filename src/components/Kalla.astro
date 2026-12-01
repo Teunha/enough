@@ -1,0 +1,35 @@
+---
+// Källetikett: en liten "pill" med källans namn och en rund nivåmarkering.
+import { kalla, nivaNamn } from '../data/kallor';
+
+interface Props { id: string; text?: string }
+const { id, text } = Astro.props;
+const k = kalla(id);
+---
+<a class={`kalla niva-${k.niva}`} href={k.url} title={`${nivaNamn[k.niva]}: ${k.titel}`}>
+  <span class="nr" aria-label={`Nivå ${k.niva}, ${nivaNamn[k.niva]}`}>{k.niva}</span>
+  <span>{text ?? k.namn}</span>
+</a>
+
+<style>
+  .kalla {
+    display: inline-flex; align-items: center; gap: 0.35em;
+    font-size: 0.78em; font-weight: 700; line-height: 1;
+    padding: 0.28em 0.65em 0.28em 0.28em; border-radius: 999px;
+    text-decoration: none; vertical-align: 0.12em; white-space: nowrap;
+    border: 1.5px solid currentColor;
+  }
+  .nr {
+    display: inline-grid; place-items: center;
+    width: 1.45em; height: 1.45em; border-radius: 50%;
+    font-family: var(--rubrik); font-size: 0.9em;
+  }
+  .niva-1 { color: var(--gran); background: var(--vit); }
+  .niva-1 .nr { background: var(--gran); color: var(--vit); }
+  .niva-2 { color: var(--sjo); background: var(--vit); }
+  .niva-2 .nr { background: var(--sjo); color: var(--vit); }
+  .niva-3 { color: var(--gran-mjuk); background: transparent; border-style: dashed; }
+  .niva-3 .nr { border: 1.5px solid currentColor; }
+  .niva-4 { color: var(--ronn); background: transparent; border-style: dotted; }
+  .niva-4 .nr { border: 1.5px dotted currentColor; }
+</style>

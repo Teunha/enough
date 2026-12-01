@@ -1,0 +1,101 @@
+---
+layout: ../../layouts/Artikel.astro
+title: Sveriges klimatmål
+sektion: Var står vi?
+sektionHref: /var-star-vi/
+ingress: Sverige har lovat att nå netto noll utsläpp av växthusgaser senast 2045. Enligt Naturvårdsverket räcker dagens politik inte för att nå dit.
+kontrollerad: 30 november 2026
+---
+import Kalla from '../../components/Kalla.astro';
+import SaMycket from '../../components/SaMycket.astro';
+import Stapeldiagram from '../../components/Stapeldiagram.astro';
+import Matare from '../../components/Matare.astro';
+import Sten from '../../components/Sten.astro';
+import sektorer from '../../data/utslapp-sektor-2025.json';
+
+<div class="kort">
+<h2 class="kort-rubrik">Kort version</h2>
+
+<div class="stenar">
+  <Sten tal="2045" ton="gran" form={1}>Netto noll utsläpp, därefter negativa</Sten>
+  <Sten tal="46,7" enhet="miljoner ton" ton="sjo" form={2}>Sveriges utsläpp 2025, ca 34 % lägre än 1990</Sten>
+  <Sten tal="Ökar" ton="ronn" form={3}>Avståndet till klimatmålen, enligt Naturvårdsverket</Sten>
+</div>
+
+- **Målet:** netto noll utsläpp till 2045, därefter negativa utsläpp. Utsläppen inom Sverige ska då vara minst 85 procent lägre än 1990. <Kalla id="nv-klimatmal" />
+- **På vägen dit:** etappmål för 2030 och 2040, och ett mål om att utsläppen från inrikes transporter ska minska med minst 70 procent till 2030 jämfört med 2010. <Kalla id="nv-klimatmal" />
+- **Läget nu:** utsläppen var 46,7 miljoner ton 2025 (preliminärt). <Kalla id="nv-utslapp" />
+- **Bedömningen:** Naturvårdsverket bedömer att avståndet till klimatmålen ökar och att Sverige inte heller klarar sitt åtagande inom EU. <Kalla id="nv-press-2026" /> Klimatpolitiska rådet bedömer att målen fortfarande kan nås, men att kraftfulla beslut brådskar. <Kalla id="kpr-2026" />
+- **Det som inte syns i målen:** svensk konsumtion orsakar också utsläpp i andra länder. De räknas inte in i målen ovan. <Kalla id="nv-konsumtion" />
+
+<p><a href="#lang">Läs den långa versionen</a></p>
+</div>
+
+<h2 id="lang">Ramverket</h2>
+
+2017 antog riksdagen ett klimatpolitiskt ramverk. Det består av tre delar: en klimatlag, klimatmål och ett klimatpolitiskt råd som granskar regeringens politik varje år. <Kalla id="nv-klimatmal" />
+
+## Målen
+
+<div class="tabell-wrap">
+
+| Mål | Vad det innebär | Jämförs med |
+| --- | --- | --- |
+| **2045**, långsiktigt mål | Netto noll utsläpp, därefter negativa utsläpp. Utsläppen inom Sverige minst 85 % lägre | 1990 |
+| **2030**, etappmål | Utsläppen utanför EU:s utsläppshandel (ESR-sektorn) 63 % lägre | 1990 |
+| **2040**, etappmål | ESR-sektorn 75 % lägre | 1990 |
+| **2030**, transporter | Inrikes transporter (utom inrikesflyg) minst 70 % lägre | 2010 |
+
+</div>
+
+Tre saker som är bra att veta:
+
+- **Kompletterande åtgärder** får räknas in: ökat upptag i skog och mark, utsläppsminskningar i andra länder och avskiljning av koldioxid från biomassa (bio-CCS). De får stå för högst 8 procentenheter av 2030-målet och 2 procentenheter av 2040-målet. <Kalla id="nv-klimatmal" />
+- **Skog och mark räknas inte** i uppföljningen av de nationella målen, men Sverige har separata åtaganden för skog och mark inom EU.
+- **2030-målet kan ändras.** Miljömålsberedningen föreslog i oktober 2025 att basåret för etappmålet till 2030 byts från 1990 till 2005, för att bättre stämma överens med EU:s regler. <Kalla id="sou-2025-107" />
+
+## Var står vi?
+
+Utsläppen var 46,7 miljoner ton koldioxidekvivalenter 2025, en minskning med knappt 3 procent från 2024. Sedan 1990 har utsläppen minskat med ungefär 34 procent. Siffran för 2025 är preliminär; slutlig statistik kommer i december 2026. Året innan, 2024, ökade utsläppen med drygt 7 procent. <Kalla id="nv-utslapp" />
+
+<Stapeldiagram data={sektorer} />
+
+Den största källan är inrikes transporter, omkring 17 miljoner ton 2025. Utsläppen har minskat med 19 procent sedan 2010, men behöver minska med ytterligare 10,6 miljoner ton till 2030 för att målet ska nås. <Kalla id="nv-transporter" />
+
+<Matare
+  titel="Transporterna: långt kvar till 2030"
+  enhet="miljoner ton"
+  start={{ ar: 2010, varde: 21 }}
+  nu={{ ar: 2025, varde: 17 }}
+  mal={{ ar: 2030, varde: 6.4 }}
+  kalla="nv-transporter"
+  not="2010 och målet är framräknade: 17 miljoner ton är 19 % lägre än 2010, och målet är 10,6 miljoner ton lägre än i dag."
+/>
+
+<SaMycket berakning="10,6 miljoner ton delat med 10,6 miljoner invånare (SCB, 2025). En genomsnittlig utlandsresa är ca 2 700 km enkel väg och ger ca 170 g koldioxidekvivalenter per personkilometer inklusive höghöjdseffekten, alltså ca 0,9 ton tur och retur (Chalmers på uppdrag av Naturvårdsverket, data för 2017). Industrins utsläpp 2025: 13,7 miljoner ton (Naturvårdsverket).">
+Transporterna behöver minska med ytterligare 10,6 miljoner ton till 2030. Det är ungefär **ett ton för varje person i Sverige**, ungefär lika mycket som en genomsnittlig utlandsresa med flyg, tur och retur.
+</SaMycket>
+
+## Når vi målen?
+
+- **Naturvårdsverket (juni 2026):** dagens styrmedel räcker inte för att nå de nationella klimatmålen, och Sverige bedöms inte klara sitt åtagande inom EU:s ansvarsfördelning (ESR). Där vänds ett tidigare överskott till ett samlat underskott på 13,1 miljoner ton 2024–2030. Myndighetens slutsats är att avståndet till målen ökar. Som skäl nämns bland annat sänkt reduktionsplikt och bränsleskatt, mer trafik och långsammare elektrifiering. <Kalla id="nv-press-2026" />
+- **Klimatpolitiska rådet (mars 2026):** Sverige kan fortfarande nå sina klimatmål, men tiden för att skjuta upp nödvändiga beslut är slut. Rådet riktade sina rekommendationer till samtliga riksdagspartier. <Kalla id="kpr-2026" />
+- **Skog och mark:** Naturvårdsverket ser förbättrade förutsättningar tack vare mindre avverkning och snabbare tillväxt, men det är osäkert om Sverige klarar sina EU-åtaganden här. <Kalla id="nv-press-2026" />
+
+<SaMycket berakning="Underskott enligt Naturvårdsverket 2026. Industrins utsläpp 2025: 13,7 miljoner ton (Naturvårdsverket). 13,1 miljoner ton delat med 10,6 miljoner invånare (SCB, 2025).">
+Underskottet mot EU-åtagandet, 13,1 miljoner ton, är nästan lika mycket som **hela industrins utsläpp under ett år**, eller drygt ett ton per invånare.
+</SaMycket>
+
+Alla framtidsbedömningar är osäkra. De bygger på scenarier om ekonomi, teknik och politik.
+
+## Det målen inte mäter: vår konsumtion
+
+Klimatmålen räknar bara utsläpp som sker inom Sveriges gränser. När man i stället räknar alla utsläpp som vår konsumtion orsakar, oavsett var i världen de sker, blir siffran högre: 80 miljoner ton 2023. Av dessa uppstod 64 procent i andra länder. De konsumtionsbaserade utsläppen har minskat med 27 procent sedan 2008. <Kalla id="nv-konsumtion" />
+
+Det betyder att en stor del av vårt klimatavtryck ligger i det vi köper. Läs mer under *Din konsumtion* och *Innan du köper* när de sidorna är klara.
+
+<style>{`
+  .kort { background: var(--lav); border-radius: var(--radie); padding: clamp(1.3rem, 4vw, 2.2rem); margin: 0.5rem 0 1rem; }
+  .kort-rubrik { margin-top: 0; font-size: var(--s2); }
+  .stenar { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.2rem 0 1.8rem; }
+`}</style>
